@@ -1,0 +1,14 @@
+=== SNAPSHOT PENGAWAS PROSES ===
+Waktu Pengamatan : 2026-12-04 22:11:04 WIB
+Host             : larpnux
+Kondisi Target   : AKTIF
+Detail Proses    : PID=104567 | PPID=104506 | STAT=Sl | %CPU=31.1 | %MEM=2.9 | UptimeProses=29s | COMM=code
+Hasil Analisis   : NORMAL: Penggunaan resource dan status proses berada dalam batas wajar.
+
+[Beban Sistem (uptime)]
+ 22:11:04 up  7:00,  1 user,  load average: 1.01, 0.97, 1.02
+
+[Ringkasan Memori (free -h)]
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       9.1Gi       1.7Gi       589Mi       5.0Gi       6.3Gi
+Swap:           15Gi       2.0Gi        13Gi

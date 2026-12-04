@@ -1,3 +1,4 @@
-Hello, OS
+# Perosot
+## PEROses snapShOTtter
 
-Update fitur ABC
+Sebuah bash script untuk men-snapshot proses di Linux
