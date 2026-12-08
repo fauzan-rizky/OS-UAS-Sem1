@@ -1,0 +1,63 @@
+=== BUKTI PENGUJIAN perosot.sh (2 NORMAL, 2 EDGE CASE) ===
+Waktu : Wed Dec  9 03:42:34 AM WIB 2026
+Host  : larpnux
+
+--- [NORMAL 1] Input valid (pilihan 1) pada proses normal ---
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    4125     firefox              S<sl   7.2    8.6   
+2    3740     ghelper              SNsl   4.9    1.1   
+3    205326   Isolated             Web    Co     S<l   4.8  4.1
+4    228373   spotify              Rl     4.7    2.7   
+5    6342     Isolated             Web    Co     S<l   3.8  5.9
+------------------------------------------
+
+[SUKSES] Snapshot tersimpan di: /home/fauzanrn/linuxops15/logs/firefox_09_12_2026_03_42_34.txt
+Hasil Analisis: NORMAL: Penggunaan resource dan status proses berada dalam batas wajar.
+Exit code: 0
+
+--- [NORMAL 2] Uji ambang batas CPU (>50%) dengan proses 'yes' ---
+PID 'yes' (233692) berada di nomor: 1
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    233692   yes                  R<+    100    0.0   
+2    4125     firefox              S<sl   7.2    8.6   
+3    3740     ghelper              SNsl   4.9    1.1   
+4    205326   Isolated             Web    Co     S<l   4.8  4.1
+5    228373   spotify              Sl     4.7    2.7   
+------------------------------------------
+
+[SUKSES] Snapshot tersimpan di: /home/fauzanrn/linuxops15/logs/yes_09_12_2026_03_42_35.txt
+Hasil Analisis: KELAINAN TERDETEKSI: Penggunaan resource melebihi ambang batas (CPU > 50.0% atau MEM > 30.0%).
+
+--- [EDGE CASE 1] Input tidak valid (input kosong / Enter) ---
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    4125     firefox              S<sl   7.2    8.6   
+2    3740     ghelper              SNsl   4.9    1.1   
+3    205326   Isolated             Web    Co     S<l   4.8  4.1
+4    228373   spotify              Sl     4.7    2.7   
+5    6342     Isolated             Web    Co     S<l   3.8  5.9
+------------------------------------------
+[ERROR] Input tidak valid. Masukkan angka 1 sampai 5.
+Exit code (diharapkan 1): 1
+
+--- [EDGE CASE 2] Proses sudah terminasi sebelum snapshot diambil ---
+PID pendek (233733) sudah selesai sebelum sempat masuk snapshot; contoh log edge case terminasi terdeteksi saat proses keluar lebih cepat dari waktu input.
+
+--- Daftar file log terbaru di logs/ ---
+total 48
+-rw-r--r-- 1 fauzanrn fauzanrn 672 Dec  9 03:42 yes_09_12_2026_03_42_35.txt
+-rw-r--r-- 1 fauzanrn fauzanrn 653 Dec  9 03:42 firefox_09_12_2026_03_42_34.txt
+-rw-r--r-- 1 fauzanrn fauzanrn 653 Dec  9 03:35 firefox_09_12_2026_03_35_32.txt
+-rw-r--r-- 1 fauzanrn fauzanrn 672 Dec  9 03:15 yes_09_12_2026_03_15_39.txt
+-rw-r--r-- 1 fauzanrn fauzanrn 653 Dec  9 03:15 firefox_09_12_2026_03_15_38.txt
