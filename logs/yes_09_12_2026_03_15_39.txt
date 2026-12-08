@@ -1,0 +1,14 @@
+=== SNAPSHOT PENGAWAS PROSES ===
+Waktu Pengamatan : 2026-12-09 03:15:39 WIB
+Host             : larpnux
+Kondisi Target   : AKTIF
+Detail Proses    : PID=223669 | PPID=223641 | STAT=R<+ | %CPU=99.0 | %MEM=0.0 | UptimeProses=1s | COMM=yes
+Hasil Analisis   : KELAINAN TERDETEKSI: Penggunaan resource melebihi ambang batas (CPU > 50.0% atau MEM > 30.0%).
+
+[Beban Sistem (uptime)]
+ 03:15:39 up 11:32,  1 user,  load average: 0.81, 0.88, 0.85
+
+[Ringkasan Memori (free -h)]
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       8.3Gi       3.2Gi       721Mi       4.0Gi       7.1Gi
+Swap:           15Gi       2.4Gi        13Gi
