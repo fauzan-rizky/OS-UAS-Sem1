@@ -1,0 +1,14 @@
+=== SNAPSHOT PENGAWAS PROSES ===
+Waktu Pengamatan : 2026-12-08 18:04:22 WIB
+Host             : LAPTOP-LQ47K7NU
+Kondisi Target   : AKTIF
+Detail Proses    : PID=1177 | PPID=1153 | STAT=R+ | %CPU=99.9 | %MEM=0.0 | UptimeProses=104s | COMM=yes
+Hasil Analisis   : KELAINAN TERDETEKSI: Penggunaan resource melebihi ambang batas (CPU > 50.0% atau MEM > 30.0%).
+
+[Beban Sistem (uptime)]
+ 18:04:22 up 25 min,  1 user,  load average: 0.85, 0.34, 0.12
+
+[Ringkasan Memori (free -h)]
+               total        used        free      shared  buff/cache   available
+Mem:           7.5Gi       620Mi       6.9Gi       3.5Mi       198Mi       6.9Gi
+Swap:          2.0Gi          0B       2.0Gi

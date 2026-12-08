@@ -1,0 +1,14 @@
+=== SNAPSHOT PENGAWAS PROSES ===
+Waktu Pengamatan : 2026-12-08 17:44:52 WIB
+Host             : LAPTOP-LQ47K7NU
+Kondisi Target   : AKTIF
+Detail Proses    : PID=172 | PPID=1 | STAT=Ss | %CPU=0.0 | %MEM=0.3 | UptimeProses=377s | COMM=networkd-dispat
+Hasil Analisis   : NORMAL: Penggunaan resource dan status proses berada dalam batas wajar.
+
+[Beban Sistem (uptime)]
+ 17:44:52 up 6 min,  1 user,  load average: 0.00, 0.00, 0.00
+
+[Ringkasan Memori (free -h)]
+               total        used        free      shared  buff/cache   available
+Mem:           7.5Gi       589Mi       6.0Gi       3.5Mi       1.1Gi       6.9Gi
+Swap:          2.0Gi          0B       2.0Gi
