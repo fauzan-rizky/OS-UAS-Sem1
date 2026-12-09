@@ -1,0 +1,63 @@
+=== BUKTI PENGUJIAN perosot.sh (2 NORMAL, 2 EDGE CASE) ===
+Waktu : Tue Dec  8 18:02:37 WIB 2026
+Host  : LAPTOP-LQ47K7NU
+
+--- [NORMAL 1] Input valid (pilihan 1) pada proses normal ---
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    91       systemd-udevd        Ss     0.0    0.1   
+2    1        systemd              Ss     0.0    0.1   
+3    172      networkd-dispat      Ss     0.0    0.3   
+4    47       systemd-journal      S<s    0.0    0.2   
+5    272      unattended-upgr      Ssl    0.0    0.4   
+------------------------------------------
+
+[SUKSES] Snapshot tersimpan di: /home/azzam_daulay/OS-UAS-Sem1/logs/systemd-udevd_08_12_2026_18_02_37.txt
+Hasil Analisis: NORMAL: Penggunaan resource dan status proses berada dalam batas wajar.
+Exit code: 0
+
+--- [NORMAL 2] Uji ambang batas CPU (>50%) dengan proses 'yes' ---
+PID 'yes' (1177) berada di nomor: 1
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    1177     yes                  R+     99.9   0.0   
+2    91       systemd-udevd        Ss     0.0    0.1   
+3    1        systemd              Ss     0.0    0.1   
+4    172      networkd-dispat      Ss     0.0    0.3   
+5    47       systemd-journal      S<s    0.0    0.2   
+------------------------------------------
+
+[SUKSES] Snapshot tersimpan di: /home/azzam_daulay/OS-UAS-Sem1/logs/yes_08_12_2026_18_04_22.txt
+Hasil Analisis: KELAINAN TERDETEKSI: Penggunaan resource melebihi ambang batas (CPU > 50.0% atau MEM > 30.0%).
+
+--- [EDGE CASE 1] Input tidak valid (input kosong / Enter) ---
+==========================================
+   PENGAWAS PROSES LINUX (TOP 5 CPU)      
+==========================================
+NO   PID      NAMA PROSES          STAT   %CPU   %MEM  
+------------------------------------------
+1    91       systemd-udevd        Ss     0.0    0.1   
+2    1        systemd              Ss     0.0    0.1   
+3    172      networkd-dispat      Ss     0.0    0.3   
+4    47       systemd-journal      S<s    0.0    0.2   
+5    272      unattended-upgr      Ssl    0.0    0.4   
+------------------------------------------
+[ERROR] Input tidak valid. Masukkan angka 1 sampai 5.
+Exit code (diharapkan 1): 1
+
+--- [EDGE CASE 2] Proses sudah terminasi sebelum snapshot diambil ---
+PID pendek (1228) sudah selesai sebelum sempat masuk snapshot; contoh log edge case terminasi terdeteksi saat proses keluar lebih cepat dari waktu input.
+
+--- Daftar file log terbaru di logs/ ---
+total 24
+-rw-r--r-- 1 azzam_daulay azzam_daulay 678 Dec  8 18:04 yes_08_12_2026_18_04_22.txt
+-rw-r--r-- 1 azzam_daulay azzam_daulay 660 Dec  8 18:02 systemd-udevd_08_12_2026_18_02_37.txt
+-rw-r--r-- 1 azzam_daulay azzam_daulay 661 Dec  8 17:44 networkd-dispat_08_12_2026_17_44_52.txt
+-rw-r--r-- 1 azzam_daulay azzam_daulay 648 Dec  8 17:39 snapperd_06_12_2026_03_36_25.txt
+-rw-r--r-- 1 azzam_daulay azzam_daulay 648 Dec  8 17:39 snapperd_06_12_2026_03_36_34.txt
